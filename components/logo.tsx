@@ -5,28 +5,41 @@ export function Logo({ size = 40 }: { size?: number }) {
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#4F46E5" />
-          <stop offset="100%" stopColor="#7C3AED" />
+          <stop offset="50%" stopColor="#7C3AED" />
+          <stop offset="100%" stopColor="#EC4899" />
         </linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
       </defs>
       
-      {/* Circle with gradient */}
-      <circle cx="50" cy="50" r="45" fill="url(#logoGradient)" />
+      {/* Rounded square with gradient */}
+      <rect x="10" y="10" width="80" height="80" rx="24" fill="url(#logoGradient)" />
       
-      {/* Stylized "B" letter */}
-      <path
-        d="M30 30 L30 70 L55 70 C65 70 70 65 70 55 C70 50 65 45 55 45 C65 45 70 40 70 35 C70 25 65 30 55 30 L30 30 Z M40 40 L55 40 C58 40 60 38 60 35 C60 32 58 30 55 30 L40 30 L40 40 Z M40 50 L55 50 C60 50 62 52 62 55 C62 58 60 60 55 60 L40 60 L40 50 Z"
+      {/* Coin/Money icon */}
+      <circle cx="50" cy="50" r="28" fill="white" fillOpacity="0.2" />
+      <circle cx="50" cy="50" r="22" fill="none" stroke="white" strokeWidth="3" />
+      
+      {/* Dollar/Currency symbol */}
+      <text
+        x="50"
+        y="50"
+        textAnchor="middle"
+        dominantBaseline="central"
         fill="white"
-      />
+        fontSize="32"
+        fontWeight="bold"
+        fontFamily="Arial, sans-serif"
+        filter="url(#glow)"
+      >
+        $
+      </text>
       
-      {/* Checkmark integrated */}
-      <path
-        d="M58 65 L65 72 L78 55"
-        stroke="#22C55E"
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
+      {/* Small coins floating */}
+      <circle cx="30" cy="30" r="6" fill="white" fillOpacity="0.5" />
+      <circle cx="70" cy="30" r="5" fill="white" fillOpacity="0.4" />
+      <circle cx="75" cy="65" r="4" fill="white" fillOpacity="0.3" />
     </svg>
   );
 }
